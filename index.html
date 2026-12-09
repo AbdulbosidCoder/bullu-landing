@@ -69,9 +69,34 @@
       color: var(--mute);
       font-size: 1.12rem;
     }
+    .model-name {
+      position: absolute;
+      z-index: 1;
+      top: 14px;
+      left: 14px;
+      padding: 8px 12px;
+      border: 1px solid rgba(23, 34, 43, 0.08);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      font: 700 0.92rem "Bricolage Grotesque", sans-serif;
+      box-shadow: 0 6px 18px rgba(23, 34, 43, 0.08);
+    }
     .price {
       margin-bottom: 20px;
       font: 700 2.2rem "Bricolage Grotesque", sans-serif;
+    }
+    .price .old-price {
+      display: inline-block;
+      margin-right: 10px;
+      color: #7a8791;
+      font-size: 1.05rem;
+      font-weight: 500;
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+    }
+    .price .sale-price {
+      display: inline-block;
+      color: var(--heat);
     }
     .price small {
       display: block;
@@ -79,6 +104,7 @@
       font: 400 0.95rem Onest, sans-serif;
     }
     .hero-image {
+      position: relative;
       overflow: hidden;
       border-radius: 20px;
       background: #f5f7f8;
@@ -272,8 +298,27 @@
       .hero, .cols, .order .in, .faq { grid-template-columns: 1fr; }
       .gallery { grid-template-columns: 1fr; }
       section { padding-top: 52px; }
-      .hero { gap: 24px; }
-      .hero-image { max-width: 560px; }
+      .hero { gap: 18px; }
+      .hero-image {
+        order: -1;
+        width: 100%;
+        max-width: 560px;
+        justify-self: center;
+      }
+      .hero-image img {
+        height: clamp(260px, 82vw, 440px);
+        object-fit: contain;
+      }
+      .model-name {
+        top: 10px;
+        left: 10px;
+        font-size: 0.82rem;
+      }
+      .hero p { margin: 14px 0 18px; }
+      .price { margin-bottom: 18px; }
+      .price .old-price,
+      .price .sale-price { display: block; }
+      .price .old-price { margin: 0 0 2px; }
       .facts div { flex-basis: 50%; }
     }
   </style>
@@ -290,14 +335,16 @@
         <div>
           <div class="delivery">🚚 Oʻzbekiston boʻylab bepul yetkazib berish</div>
           <h1>Gaz oʻchsa ham, uyingiz iliq.</h1>
-          <p>Ballu Enzo BEC/EZMR-2000 konvektori 25 m² gacha xonani 75 soniyada isitishni boshlaydi. Qishda, ofisda yoki dehqonchilik uyida ishonchli issiqlik beradi.</p>
+          <p><b>Qish sovuqlari sizni kutmasin!</b> Ballu Enzo BEC/EZMR-2000 konvektori 25 m² gacha xonani 75 soniyada isitishni boshlaydi. Uyingizni, bolalar xonasini yoki ofisni bir zumda iliqlik bilan to‘ldiring.</p>
           <div class="price">
-            1 200 000 soʻm
-            <small>Ballu Enzo BEC/EZMR-2000, 36 oy zavod kafolati</small>
+            <span class="old-price">2 100 000 soʻm</span>
+            <span class="sale-price">1 200 000 soʻm</span>
+            <small>Chegirmali narx — narxda o‘sishdan oldin buyurtma bering</small>
           </div>
           <a class="btn main" href="#order">Buyurtma berish</a>
         </div>
         <div class="hero-image">
+          <span class="model-name">Ballu Enzo BEC/EZMR-2000</span>
           <img src="assets/ballu-enzo.jpg" alt="Ballu Enzo BEC/EZMR-2000 konvektori" width="900" height="900">
         </div>
       </div>
@@ -388,7 +435,7 @@
     <div class="wrap in">
       <div>
         <h2>Buyurtma berish</h2>
-        <p>Ism, familiya va telefon raqamingizni qoldiring. Narxi 1 200 000 soʻm. Mutaxassislarimiz buyurtmani tasdiqlash uchun tez orada bogʻlanadi.</p>
+        <p>Ism, familiya va telefon raqamingizni qoldiring. <b>Faol isitish, qulay foydalanish va 36 oy kafolat</b> — hammasi bitta 1 200 000 soʻmlik buyurtmada. Mutaxassislarimiz buyurtmani tasdiqlash uchun tez orada bogʻlanadi.</p>
         <p>🚚 Oʻzbekiston boʻylab bepul yetkazib berish</p>
         <p>💵 Toʻlov mahsulotni olganingizdan keyin</p>
         <p>🛡 36 oy zavod kafolati </p>
@@ -416,6 +463,28 @@
   <script>
     (function () {
       const form = document.getElementById('orderForm');
+      const phone = document.getElementById('phone');
+
+      phone.addEventListener('input', function () {
+        let digits = phone.value.replace(/\D/g, '');
+        if (digits.startsWith('998')) {
+          digits = digits.slice(0, 12);
+        } else {
+          digits = ('998' + digits).slice(0, 12);
+        }
+
+        const parts = [
+          '+998',
+          digits.slice(3, 5),
+          digits.slice(5, 8),
+          digits.slice(8, 10),
+          digits.slice(10, 12)
+        ];
+        phone.value = parts[0] + (parts[1] ? ' ' + parts[1] : '') +
+          (parts[2] ? ' ' + parts[2] : '') +
+          (parts[3] ? ' ' + parts[3] : '') +
+          (parts[4] ? ' ' + parts[4] : '');
+      });
 
       function validateField(inputId, errorId, message) {
         const input = document.getElementById(inputId);
