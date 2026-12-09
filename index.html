@@ -155,6 +155,25 @@
       object-fit: contain;
       mix-blend-mode: multiply;
     }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #f5f7f8;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
     ul.features {
       margin: 0;
       padding: 0;
@@ -251,6 +270,7 @@
     #ok { font-weight: 500; }
     @media (max-width: 760px) {
       .hero, .cols, .order .in, .faq { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; }
       section { padding-top: 52px; }
       .hero { gap: 24px; }
       .hero-image { max-width: 560px; }
@@ -273,7 +293,7 @@
           <p>Ballu Enzo BEC/EZMR-2000 konvektori 25 m² gacha xonani 75 soniyada isitishni boshlaydi. Qishda, ofisda yoki dehqonchilik uyida ishonchli issiqlik beradi.</p>
           <div class="price">
             1 200 000 soʻm
-            <small>Ballu Enzo BEC/EZMR-2000, 60 oy kafolat</small>
+            <small>Ballu Enzo BEC/EZMR-2000, 36 oy zavod kafolati</small>
           </div>
           <a class="btn main" href="#order">Buyurtma berish</a>
         </div>
@@ -286,14 +306,14 @@
         <div><strong>25 m²</strong><span>gacha xonani isitadi</span></div>
         <div><strong>1000 / 2000 Vt</strong><span>ikki quvvat rejimi</span></div>
         <div><strong>IP24</strong><span>namlikdan himoya</span></div>
-        <div><strong>60 oy</strong><span>rasmiy kafolat</span></div>
+        <div><strong>36 oy</strong><span>rasmiy kafolat</span></div>
       </div>
 
       <section>
         <h2>Nega aynan Ballu Enzo?</h2>
         <div class="cols">
           <div class="feature-image">
-            <img src="assets/ballu-enzo.jpg" alt="Ballu Enzo konvektori old va yon koʻrinishi" width="1000" height="990">
+            <img src="assets/ballu-camino-eco-bec-em.jpg" alt="Ballu konvektori old koʻrinishi" width="600" height="600">
           </div>
           <ul class="features">
             <li><b>Tez isishga kirishadi.</b> 75 soniyada ishga tushib, xona haroratini oshira boshlaydi.</li>
@@ -303,6 +323,21 @@
             <li><b>Namlikdan himoyalangan.</b> IP24 himoya darajasi oshxona va hammomga ham mos qiladi.</li>
             <li><b>Devorga yoki polga.</b> Devorga oʻrnatish yoki gʻildirakli oyoqchalarda koʻchirish mumkin.</li>
           </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Mahsulot rasmlari</h2>
+        <div class="gallery" aria-label="Ballu konvektorlarining rasmlari">
+          <figure>
+            <img src="assets/Ballu.jpg" alt="Oq Ballu konvektori" width="600" height="600">
+          </figure>
+          <figure>
+            <img src="assets/ballu-camino-eco-bec-em.jpg" alt="Ballu Camino Eco konvektori" width="600" height="600">
+          </figure>
+          <figure>
+            <img src="assets/ballu-enzo.jpg" alt="Ballu Enzo konvektori gʻildiraklar bilan" width="1000" height="990">
+          </figure>
         </div>
       </section>
 
