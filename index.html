@@ -304,6 +304,8 @@
     .error:empty { display: none; }
     .ok { margin: 0; font-weight: 500; }
     .ok:empty { display: none; }
+    .ok.fail { color: #ff8a80; }
+    .btn:disabled { opacity: 0.7; cursor: wait; }
 
     footer {
       padding: 28px 0 24px;
@@ -638,10 +640,37 @@
           setError(form, 'phone', phoneValid ? '' : 'Telefon raqamni +998 XX XXX XX XX koʻrinishida yozing.');
           if (!nameValid || !phoneValid) return;
 
-          form.querySelector('.ok').textContent = 'Buyurtmangiz qabul qilindi! Tez orada siz bilan bogʻlanamiz.';
-          form.reset();
-          phone.value = '+998 ';
-          try { sessionStorage.setItem('ordered', '1'); } catch (e) {}
+          const button = form.querySelector('button[type="submit"]');
+          const ok = form.querySelector('.ok');
+          button.disabled = true;
+          button.textContent = 'Yuborilmoqda…';
+          ok.textContent = '';
+
+          fetch('/api/order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: form.elements.name.value.trim(),
+              phone: phone.value.trim(),
+              source: form.closest('.modal') ? 'popup' : 'sahifa pastida'
+            })
+          })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(); }); })
+            .then(function () {
+              ok.textContent = 'Buyurtmangiz qabul qilindi! Tez orada siz bilan bogʻlanamiz.';
+              ok.classList.remove('fail');
+              form.reset();
+              phone.value = '+998 ';
+              try { sessionStorage.setItem('ordered', '1'); } catch (e) {}
+            })
+            .catch(function () {
+              ok.textContent = 'Xatolik yuz berdi. Iltimos, qaytadan urinib koʻring.';
+              ok.classList.add('fail');
+            })
+            .finally(function () {
+              button.disabled = false;
+              button.textContent = 'Buyurtmani yuborish';
+            });
         });
       });
 
