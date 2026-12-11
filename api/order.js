@@ -1,5 +1,7 @@
-// Order handler (used by server.js on Render; also works as a Vercel function): forwards an order from the landing page to a Telegram channel.
-// Set these as environment variables on the host (Render → Environment) (never commit them):
+// Order handler: forwards an order from the landing page to a Telegram channel.
+// On Vercel this file is a serverless function at /api/order; on Render it is used by server.js.
+// Set these as environment variables on the host (Vercel → Project → Settings → Environment Variables,
+// or Render → Environment), never commit them:
 //   TELEGRAM_BOT_TOKEN  — the bot token from @BotFather
 //   TELEGRAM_CHAT_ID    — the channel id, e.g. -100xxxxxxxxxx (the bot must be an admin of the channel)
 
